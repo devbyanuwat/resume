@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resume of Anuwat Tansanguan — Full-Stack Developer, DevOps, Tech Support Lead">
+<title>Anuwat Tansanguan — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #1e40af;
+    --accent-light: #3b82f6;
+    --accent-bg: #eff6ff;
+    --amber: #d97706;
+    --amber-bg: #fef3c7;
+    --amber-ink: #92400e;
+    --ink: #0f172a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --rule: #e2e8f0;
+    --bg: #ffffff;
+    --page-bg: #f1f5f9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'IBM Plex Sans Thai', 'Inter', -apple-system, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--page-bg);
+  }
+
+  html[lang="en"] body { font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif; }
+
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+
+  /* Screen wrapper (cards float on sakura bg) */
+  .sheet {
+    position: relative;
+    z-index: 1;
+    max-width: 220mm;
+    margin: 95vh auto 48px;
+    padding: 0 16px;
+    background: transparent;
+    box-shadow: none;
+    min-height: auto;
+  }
+
+  @media print {
+    body { background: var(--bg); }
+    .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; min-height: auto; }
+    .lang-switch, .toolbar { display: none !important; }
+  }
+
+  /* Language switcher */
+  .toolbar {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 100;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    gap: 2px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: none;
+    padding: 6px 14px;
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--muted);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+  }
+
+  .lang-btn:hover { color: var(--ink); }
+
+  html[lang="th"] .lang-btn[data-lang="th"],
+  html[lang="en"] .lang-btn[data-lang="en"] {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .print-btn {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .print-btn:hover { background: var(--accent-bg); }
+
+  /* Language visibility */
+  html[lang="th"] .t-en { display: none; }
+  html[lang="en"] .t-th { display: none; }
+
+  /* Floating card (applied to header + each section) */
+  header, section {
+    background: rgba(255, 253, 248, 0.94);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow:
+      0 1px 3px rgba(58, 47, 40, 0.04),
+      0 10px 30px rgba(58, 47, 40, 0.09),
+      0 30px 60px -20px rgba(58, 47, 40, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  header {
+    padding: 34px 36px 26px;
+    margin-bottom: 28px;
+    border-top: 3px solid var(--accent);
+    border-radius: 20px;
+  }
+
+  .name {
+    font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .title {
+    font-size: 12pt;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 10px;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 9.5pt;
+    color: var(--muted);
+  }
+
+  .contact span { display: inline-flex; align-items: center; gap: 4px; }
+  .contact .label { color: var(--accent); font-weight: 600; }
+  .contact a { color: inherit; text-decoration: none; }
+  .contact a:hover { color: var(--accent); text-decoration: underline; }
+
+  section { page-break-inside: avoid; }
+
+  /* Entry reveal (header + sections) */
+  header, section {
+    opacity: 0;
+    transform: translateY(60px) scale(0.97);
+    transition:
+      opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  header.is-visible, section.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .job {
+    margin-bottom: 14px;
+    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-left: -8px;
+    margin-right: -8px;
+  }
+  .job:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(58, 47, 40, 0.08);
+    background: rgba(250, 247, 240, 0.5);
+  }
+
+  .chip {
+    transition: transform 0.25s ease-out, background 0.25s ease-out;
+  }
+  .chip:hover {
+    transform: translateY(-1px);
+    background: #dbeafe;
+  }
+
+  @media print {
+    header, section {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      background: #fff !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      border: none !important;
+      padding: 0 !important;
+      margin-bottom: 14px !important;
+    }
+    header {
+      padding-bottom: 14px !important;
+      margin-bottom: 18px !important;
+      border-bottom: 2.5px solid var(--accent) !important;
+      border-top: none !important;
+    }
+    .job:hover { transform: none !important; box-shadow: none !important; background: transparent !important; }
+  }
+
+  h2 {
+    font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 { font-size: 11pt; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+
+  .summary { font-size: 10.5pt; color: var(--text); margin-bottom: 8px; }
+  .summary strong { color: var(--ink); }
+
+  p { margin-bottom: 6px; }
+
+  .skills {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 4px 16px;
+    font-size: 10pt;
+  }
+
+  .skills .cat { color: var(--accent); font-weight: 600; }
+  .skills .items { color: var(--text); }
+
+  .job { margin-bottom: 14px; }
+  .job:last-child { margin-bottom: 0; }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 2px;
+    gap: 8px;
+  }
+
+  .job-title { font-weight: 600; color: var(--ink); font-size: 11pt; }
+  .job-date { font-size: 9.5pt; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .job-company { color: var(--accent); font-weight: 600; }
+  .job-desc { font-size: 10pt; margin: 4px 0 6px 0; color: var(--text); }
+
+  .job-desc.workflow {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+    padding: 6px 10px;
+    border-radius: 2px;
+    margin: 6px 0;
+    font-size: 9.8pt;
+  }
+
+  .job-desc.workflow strong { color: var(--accent); }
+
+  .job-desc.journey {
+    background: var(--amber-bg);
+    border-left: 3px solid var(--amber);
+    padding: 6px 10px;
+    border-radius: 2px;
+    margin: 6px 0;
+    font-size: 9.8pt;
+  }
+
+  .job-desc.journey strong { color: var(--amber-ink); }
+
+  ul.bullets { list-style: none; padding-left: 0; margin-top: 4px; }
+
+  ul.bullets > li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 4px;
+    font-size: 10pt;
+  }
+
+  ul.bullets > li::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  ul.bullets ul { list-style: none; padding-left: 12px; margin-top: 2px; }
+
+  ul.bullets ul li {
+    position: relative;
+    padding-left: 12px;
+    font-size: 9.7pt;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  ul.bullets ul li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    background: none;
+    top: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+  }
+
+  strong { color: var(--ink); font-weight: 600; }
+  .highlight { color: var(--accent); font-weight: 600; }
+
+  .edu-school { font-weight: 600; color: var(--ink); }
+  .edu-detail { color: var(--muted); font-size: 10pt; }
+
+  .lang-list { font-size: 10pt; color: var(--text); }
+  .lang-list .lang { color: var(--ink); font-weight: 600; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+  .chip {
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 9pt;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 800px) {
+    .sheet {
+      margin: 95vh 0 32px;
+      padding: 0 12px;
+      box-shadow: none;
+      min-height: auto;
+      border-radius: 0;
+    }
+    header, section {
+      padding: 22px 22px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    header { padding: 26px 22px 22px; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills .cat { margin-top: 6px; }
+    .job-header { flex-direction: column; gap: 2px; }
+    .toolbar { top: auto; bottom: 16px; right: 50%; transform: translateX(50%); }
+  }
+
+  /* ====== 3D Hero (screen-only, zen sakura garden — fixed bg) ====== */
+  .hero-3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at 50% 15%, rgba(253, 228, 232, 0.7) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 75%, rgba(232, 220, 200, 0.55) 0%, transparent 60%),
+      linear-gradient(180deg, #fdf3ed 0%, #f4e4d9 55%, #e8d8c5 100%);
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .hero-3d canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 14vh;
+    pointer-events: none;
+    z-index: 2;
+    text-align: center;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero-name-big {
+    font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+    font-size: clamp(30pt, 5.4vw, 54pt);
+    font-weight: 300;
+    color: #3a2f28;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 30px rgba(253, 243, 237, 0.9);
+  }
+
+  .hero-title-big {
+    font-family: 'Inter', 'IBM Plex Sans Thai', sans-serif;
+    font-size: clamp(10pt, 1.2vw, 12pt);
+    color: #8a6f5e;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 20px rgba(253, 243, 237, 0.9);
+  }
+
+  .hero-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    color: #8a7a6b;
+    letter-spacing: 0.32em;
+    text-transform: lowercase;
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 2;
+    white-space: nowrap;
+    font-weight: 300;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-hint-arrow {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(180deg, transparent 0%, rgba(138, 122, 107, 0.6) 100%);
+    animation: scrollHint 2.4s ease-in-out infinite;
+  }
+  @keyframes scrollHint {
+    0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
+    50% { transform: scaleY(1); opacity: 0.9; }
+  }
+
+  @media print {
+    .hero-3d { display: none !important; }
+    .sheet { margin: 0 !important; border-radius: 0 !important; }
+  }
+  @media (max-width: 800px) {
+    .hero-3d { height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button class="lang-btn" data-lang="th" onclick="setLang('th')">TH</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  </div>
+  <button class="print-btn" onclick="window.print()" title="Print / Save as PDF">Print</button>
+</div>
+
+<div class="hero-3d" id="hero3d">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay">
+    <div class="hero-name-big">
+      <span class="t-th">อนุวัชร ตันสงวน</span>
+      <span class="t-en">Anuwat Tansanguan</span>
+    </div>
+    <div class="hero-title-big">Full-Stack · DevOps · Tech Lead</div>
+  </div>
+  <div class="hero-hint">
+    <span>
+      <span class="t-th">เลื่อนลงเพื่ออ่านต่อ</span>
+      <span class="t-en">scroll to continue</span>
+    </span>
+    <span class="hero-hint-arrow"></span>
+  </div>
+</div>
+
+<div class="sheet">
+
+<header>
+  <div class="name">
+    <span class="t-th">อนุวัชร ตันสงวน</span>
+    <span class="t-en">Anuwat Tansanguan</span>
+  </div>
+  <div class="title">Full-Stack Developer · DevOps · Tech Support Lead</div>
+  <div class="contact">
+    <span><span class="label">Email</span> <a href="mailto:mailfordevbyanuwat@gmail.com">mailfordevbyanuwat@gmail.com</a></span>
+    <span><span class="label">Phone</span> 082-218-9618</span>
+    <span><span class="label">GitHub</span> <a href="https://github.com/devbyanuwat" target="_blank" rel="noopener">github.com/devbyanuwat</a></span>
+    <span><span class="label">Location</span> <span class="t-th">กรุงเทพมหานคร, ประเทศไทย</span><span class="t-en">Bangkok, Thailand</span></span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="t-th">สรุปโปรไฟล์</span><span class="t-en">Profile</span></h2>
+  <p class="summary t-th">
+    นักพัฒนาซอฟต์แวร์สาย <strong>full-stack</strong> ประสบการณ์ 3 ปี มีพื้นฐานแข็งทั้ง <strong>frontend, backend และ DevOps</strong>
+    สามารถออกแบบและส่งมอบระบบได้ครบวงจรตั้งแต่ระดับ infrastructure ไปจนถึง user interface
+    ปัจจุบันดำรงตำแหน่ง <strong>Lead Developer</strong> ดูแลระบบภายในของ CJM Logistics
+    ควบคู่กับการเป็นผู้สอนด้านเทคโนโลยีให้แก่นักศึกษาและนักพัฒนาจูเนียร์
+  </p>
+  <p class="summary t-en">
+    <strong>Full-stack developer</strong> with 3 years of experience spanning <strong>frontend, backend, and DevOps</strong>.
+    Able to design and deliver end-to-end systems — from infrastructure to user interface.
+    Currently serving as <strong>Lead Developer</strong> at CJM Logistics, overseeing internal systems,
+    while teaching technology subjects to university students and junior developers.
+  </p>
+  <ul class="bullets" style="margin-top: 6px;">
+    <li class="t-th">ทำงานได้ <strong>end-to-end</strong>: Docker infrastructure → database design → API → UI/UX → deployment → maintenance</li>
+    <li class="t-en">Works <strong>end-to-end</strong>: Docker infrastructure → database design → API → UI/UX → deployment → maintenance</li>
+
+    <li class="t-th"><span class="highlight">AI-first workflow</span>: ตั้งแต่เข้า CJM Logistics ทำงานแบบ <strong>vibe coding 100%</strong> ผ่าน Claude Code + LLM tooling เต็มรูปแบบ</li>
+    <li class="t-en"><span class="highlight">AI-first workflow</span>: since joining CJM Logistics, operates in <strong>100% vibe-coding mode</strong> — full integration of Claude Code and LLM tooling</li>
+
+    <li class="t-th">เข้าใจ <strong>business domain</strong> เชิงลึก — logistics, payment gateway, automotive</li>
+    <li class="t-en">Deep <strong>business-domain</strong> understanding — logistics, payment gateway, automotive</li>
+
+    <li class="t-th">ออกแบบระบบ <strong>modular</strong> ที่ดูแลรักษาและขยายต่อได้ระยะยาว</li>
+    <li class="t-en">Designs <strong>modular</strong> systems that remain maintainable and scalable long-term</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="t-th">ทักษะทางเทคนิค</span><span class="t-en">Technical Skills</span></h2>
+  <div class="skills">
+    <div class="cat">Frontend</div>
+    <div class="items">Next.js 13–16 (App Router), React, React Native · shadcn/ui · Tailwind CSS · Ant Design · TanStack Query · oRPC (contract-first) · Vite · Turbopack</div>
+
+    <div class="cat">Backend</div>
+    <div class="items">NestJS · Fastify · Express · <strong>Laravel 12</strong> (modular, 20+ modules, 60+ permissions) · FastAPI (LLM/RAG) · Drizzle ORM · Prisma</div>
+
+    <div class="cat">Database</div>
+    <div class="items">PostgreSQL (self-hosted) · MySQL · Redis</div>
+
+    <div class="cat">DevOps / Infra</div>
+    <div class="items">Docker Compose · GitLab CI/CD · Traefik · Cloudflare (DNS / Tunnel / Workers)</div>
+
+    <div class="cat">Self-hosted Services</div>
+    <div class="items"><strong>Mailcow</strong> (mail server) · <strong>FreePBX + Sangoma</strong> (PBX/VoIP/SIP telephony) · <strong>Synology NAS</strong> (storage/backup) · <strong>Shinobi NVR</strong> (CCTV) · GitLab self-hosted</div>
+
+    <div class="cat">Payment Integration</div>
+    <div class="items"><strong>Stripe</strong> · <strong>Omise</strong> · 3rd-party bank payment gateway (merchant-side integration)</div>
+
+    <div class="cat">AI & Integration</div>
+    <div class="items"><strong>Claude Code / Agent SDK</strong> (vibe coding, sub-agent orchestration) · LLM classification pipeline · BGE-M3 embeddings · OCR · <strong>LINE OA + Rich Menu</strong> / Messaging API / LIFF · Discord + GitLab API automation</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="t-th">ประสบการณ์ทำงาน</span><span class="t-en">Experience</span></h2>
+
+  <!-- CJM -->
+  <div class="job">
+    <div class="job-header">
+      <div><span class="job-title">Lead Developer · DevOps · Tech Support</span> — <span class="job-company">CJM Logistics</span></div>
+      <div class="job-date">
+        <span class="t-th">มิถุนายน 2025 — ปัจจุบัน · เต็มเวลา</span>
+        <span class="t-en">June 2025 — Present · Full-time</span>
+      </div>
+    </div>
+    <p class="job-desc t-th">
+      รับผิดชอบระบบภายในขององค์กร logistics ทั้งหมด ตั้งแต่ infrastructure, backend, frontend ไปจนถึงการสนับสนุนผู้ใช้งาน
+      พร้อมเป็นผู้นำทางเทคนิคในการออกแบบสถาปัตยกรรมระบบใหม่
+    </p>
+    <p class="job-desc t-en">
+      Responsible for all internal systems at the logistics company — infrastructure, backend, frontend, and end-user support —
+      also serving as the technical lead for new system architecture.
+    </p>
+    <div class="job-desc workflow t-th">
+      <strong>Workflow:</strong> ทำงานแบบ <strong>vibe coding 100%</strong> — พัฒนาโดยใช้ AI agent (Claude Code) เป็นคู่คิดตลอด workflow
+      ทั้งการออกแบบ, เขียนโค้ด, review, deploy และเขียนเอกสาร เพื่อให้ส่งมอบได้เร็วและคุณภาพสูง
+    </div>
+    <div class="job-desc workflow t-en">
+      <strong>Workflow:</strong> operates at <strong>100% vibe-coding</strong> — develops with Claude Code as an AI pair across the full cycle:
+      design, coding, review, deployment, and documentation — enabling fast delivery at high quality.
+    </div>
+    <ul class="bullets">
+      <li>
+        <strong>IAXO v2</strong>
+        <span class="t-th"> — ระบบจัดการ logistics แบบ modular (Laravel 12 + Next.js 16)</span>
+        <span class="t-en"> — modular logistics management system (Laravel 12 + Next.js 16)</span>
+        <ul>
+          <li class="t-th">ออกแบบสถาปัตยกรรมแยก <strong>21 modules</strong> พร้อม RBAC ระดับ <strong>66 permissions</strong></li>
+          <li class="t-en">Architected <strong>21 modules</strong> with RBAC across <strong>66 permissions</strong></li>
+
+          <li class="t-th">แยก architecture สำหรับ <em>charges</em> (รายได้) และ <em>expenses</em> (ต้นทุน) อย่างชัดเจน</li>
+          <li class="t-en">Clear architectural separation between <em>charges</em> (revenue) and <em>expenses</em> (cost)</li>
+
+          <li class="t-th">สร้าง master dictionary ของ charges + expenses (seed 103 + 32 รายการ)</li>
+          <li class="t-en">Built master dictionary for charges + expenses (seeded 103 + 32 items)</li>
+
+          <li class="t-th">ใช้ soft-delete convention ตลอดทั้งระบบเพื่อรักษา audit trail</li>
+          <li class="t-en">Enforced soft-delete convention throughout for audit trail integrity</li>
+        </ul>
+      </li>
+      <li>
+        <strong>HSagic</strong>
+        <span class="t-th"> — AI-powered HS Code Classification</span>
+        <span class="t-en"> — AI-powered HS Code classification system</span>
+        <ul>
+          <li class="t-th">ออกแบบ heading-first classification: LLM ทำนาย 4-digit → user เลือก sub-heading</li>
+          <li class="t-en">Designed a heading-first classification flow: LLM predicts the 4-digit heading, then the user selects the sub-heading</li>
+
+          <li class="t-th">ประมวลผล OCR และสร้าง embeddings ด้วย <strong>BGE-M3 (1024 dim)</strong> บน GPU RTX 4000 Ada</li>
+          <li class="t-en">OCR processing + <strong>BGE-M3 embeddings (1024-dim)</strong> on GPU RTX 4000 Ada</li>
+
+          <li class="t-th">สร้างระบบใบเสนอราคาและ payment flow พร้อมหน้าชำระเงินสาธารณะ</li>
+          <li class="t-en">Built quotation system and payment flow with a public checkout page</li>
+        </ul>
+      </li>
+      <li>
+        <strong><span class="t-th">Infrastructure &amp; DevOps</span><span class="t-en">Infrastructure &amp; DevOps</span></strong>
+        <ul>
+          <li class="t-th">ดูแล Mailcow (email), Shinobi (NVR), Traefik (reverse proxy)</li>
+          <li class="t-en">Maintain Mailcow (email), Shinobi (NVR), Traefik (reverse proxy)</li>
+
+          <li class="t-th">วางระบบ backup บน Synology NAS · จัดการ GitLab self-hosted และ CI/CD pipelines</li>
+          <li class="t-en">Designed Synology NAS backup scheme · managed self-hosted GitLab and CI/CD pipelines</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- CSI Techforge -->
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <span class="job-title">Full-Stack Developer</span> — <span class="job-company">CSI Techforge</span>
+        <span style="color: var(--muted); font-weight: 500; font-size: 9.5pt;">
+          <span class="t-th">(in-house dev team, 4Insurance Broker group)</span>
+          <span class="t-en">(in-house dev team, 4Insurance Broker group)</span>
+        </span>
+      </div>
+      <div class="job-date">
+        <span class="t-th">มิถุนายน 2023 — มิถุนายน 2025 · ~2 ปี</span>
+        <span class="t-en">June 2023 — June 2025 · ~2 years</span>
+      </div>
+    </div>
+    <p class="job-desc t-th">
+      พัฒนาระบบด้วย <strong>Laravel</strong> และ frontend stack โดยเน้นการเชื่อมต่อระบบชำระเงินฝั่ง merchant
+      กับ bank payment gateway ภายนอก รวมถึงการพัฒนา internal web tools ให้กับลูกค้าองค์กรขนาดใหญ่
+    </p>
+    <p class="job-desc t-en">
+      Developed systems with <strong>Laravel</strong> and a modern frontend stack, focused on merchant-side
+      bank payment gateway integration and internal web tools for enterprise clients.
+    </p>
+    <div class="job-desc journey t-th">
+      <strong>เส้นทางในบริษัท:</strong> เริ่มต้นในตำแหน่ง <strong>นักศึกษาฝึกงาน (1 ปี)</strong> โดยต้องรับช่วงระบบต่อจากทีมพัฒนาเดิมที่ลาออกยกชุด จึงรับผิดชอบออกแบบและ build ระบบขึ้นมาใหม่ด้วยตนเอง — <strong>หลังจบฝึกงานได้รับบรรจุเป็นพนักงานประจำทันที</strong>
+    </div>
+    <div class="job-desc journey t-en">
+      <strong>Career journey:</strong> started as a <strong>student intern (1 year)</strong>, inheriting a system from a fully departed dev team — personally responsible for redesigning and rebuilding it solo. <strong>Offered full-time employment immediately upon internship completion.</strong>
+    </div>
+    <ul class="bullets">
+      <li>
+        <strong><span class="t-th">Bank Payment Integration — Merchant Side</span><span class="t-en">Bank Payment Integration — Merchant Side</span></strong>
+        <ul>
+          <li class="t-th">ออกแบบและพัฒนา payment UI + transaction flow ฝั่งรับชำระเงิน</li>
+          <li class="t-en">Designed and built the merchant-side payment UI and transaction flow</li>
+
+          <li class="t-th">เชื่อมต่อกับ 3rd-party bank payment gateway ให้พร้อมใช้งาน production</li>
+          <li class="t-en">Integrated with 3rd-party bank payment gateways for production use</li>
+
+          <li class="t-th">ส่งมอบ payment page ให้ enterprise merchant: <strong>7Peaks · BYD · Tokyo Marine · LMG</strong></li>
+          <li class="t-en">Delivered payment pages to enterprise merchants: <strong>7Peaks · BYD · Tokyo Marine · LMG</strong></li>
+
+          <li class="t-th">เน้นฝั่ง <em>payment flow</em> เป็นหลัก (ไม่เกี่ยว business logic ประกันของลูกค้า)</li>
+          <li class="t-en">Focused on the <em>payment flow</em> (not the client-side insurance business logic)</li>
+        </ul>
+      </li>
+      <li>
+        <strong>BYD — <span class="t-th">Vehicle Inspection System</span><span class="t-en">Vehicle Inspection System</span></strong>
+        <ul>
+          <li class="t-th">ระบบตรวจสภาพรถในลานจอดบน web — ใช้ <strong>barcode scan</strong> ดึงข้อมูลรถ + บันทึกผลตรวจ real-time</li>
+          <li class="t-en">Web-based vehicle inspection for parking lots — <strong>barcode scan</strong> retrieves vehicle data and records inspection results in real time</li>
+
+          <li class="t-th">ออกแบบ UI ให้ใช้งานสะดวกบน device ภาคสนาม</li>
+          <li class="t-en">Designed UI optimized for field-use devices</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Instructor -->
+  <div class="job">
+    <div class="job-header">
+      <div><span class="job-title"><span class="t-th">ผู้สอน / Instructor</span><span class="t-en">Instructor</span></span></div>
+      <div class="job-date">
+        <span class="t-th">2023 — ปัจจุบัน · สอนมาแล้ว 3 รุ่น</span>
+        <span class="t-en">2023 — Present · 3 cohorts taught</span>
+      </div>
+    </div>
+    <p class="job-desc t-th">
+      สอนวิชาเชิงปฏิบัติให้แก่นักศึกษาและนักพัฒนาจูเนียร์ เน้นการประยุกต์ใช้งานจริงและการออกแบบระบบครบวงจร
+    </p>
+    <p class="job-desc t-en">
+      Teach hands-on subjects to university students and junior developers, emphasizing real-world application and end-to-end system design.
+    </p>
+    <ul class="bullets">
+      <li class="t-th"><strong>IoT (Internet of Things)</strong> — microcontroller, sensor integration, MQTT, REST API, hardware ↔ cloud</li>
+      <li class="t-en"><strong>IoT (Internet of Things)</strong> — microcontrollers, sensor integration, MQTT, REST APIs, hardware ↔ cloud</li>
+
+      <li class="t-th"><strong>Mobile App Development</strong> — React Native (cross-platform), UI/UX pattern, state management, API integration</li>
+      <li class="t-en"><strong>Mobile App Development</strong> — React Native (cross-platform), mobile UI/UX patterns, state management, API integration</li>
+
+      <li class="t-th"><strong>Web Development</strong> — HTML/CSS/JS, React, Next.js, Node.js, REST API, database design, full-stack workflow + deployment</li>
+      <li class="t-en"><strong>Web Development</strong> — HTML/CSS/JS, React, Next.js, Node.js, REST APIs, database design, full-stack workflow + deployment</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="t-th">การศึกษา</span><span class="t-en">Education</span></h2>
+  <div>
+    <div class="edu-school">
+      <span class="t-th">มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (มจพ.)</span>
+      <span class="t-en">King Mongkut's University of Technology North Bangkok (KMUTNB)</span>
+    </div>
+    <div class="edu-detail">
+      <span class="t-th">สาขาคอมพิวเตอร์ศึกษา · สำเร็จการศึกษาปีการศึกษา 2567 (2024)</span>
+      <span class="t-en">Department of Computer Education · Graduated 2024</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="t-th">ภาษา</span><span class="t-en">Languages</span></h2>
+  <div class="lang-list">
+    <span class="lang">English</span>
+    <span class="t-th"> — อ่านเอกสาร technical ได้คล่อง เข้าใจเนื้อหางาน · การสื่อสารระดับพื้นฐาน</span>
+    <span class="t-en"> — Fluent technical reading and work comprehension · basic conversational</span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="t-th">ความสนใจส่วนตัว</span><span class="t-en">Interests</span></h2>
+  <div class="chips">
+    <span class="chip">Buddhism</span>
+    <span class="chip">Quantum Physics</span>
+    <span class="chip">Philosophy</span>
+    <span class="chip">First-principles learning</span>
+    <span class="chip">Self-hosted infrastructure</span>
+    <span class="chip">Developer tooling</span>
+  </div>
+</section>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('resume-lang', lang); } catch (e) {}
+    document.title = lang === 'en'
+      ? "Anuwat Tansanguan — Resume"
+      : "อนุวัชร ตันสงวน — Resume";
+  }
+
+  (function init() {
+    let lang = 'th';
+    try {
+      const saved = localStorage.getItem('resume-lang');
+      if (saved === 'en' || saved === 'th') lang = saved;
+      else if ((navigator.language || '').toLowerCase().startsWith('en')) lang = 'en';
+    } catch (e) {}
+    setLang(lang);
+  })();
+
+  // Fade hero overlay + hint as user scrolls into resume
+  (function scrollFade() {
+    const overlay = document.querySelector('.hero-overlay');
+    const hint = document.querySelector('.hero-hint');
+    let raf = 0;
+    function update() {
+      raf = 0;
+      const progress = Math.min(window.scrollY / (window.innerHeight * 0.55), 1);
+      const fade = 1 - progress;
+      if (overlay) overlay.style.opacity = fade;
+      if (hint) hint.style.opacity = fade * 0.65;
+    }
+    window.addEventListener('scroll', () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+  })();
+
+  // Card reveal on scroll (header + each section)
+  (function revealCards() {
+    const cards = document.querySelectorAll('.sheet > header, .sheet > section');
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach((c) => c.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -80px 0px' });
+    cards.forEach((c) => io.observe(c));
+  })();
+</script>
+
+<script type="module">
+  import * as THREE from 'https://esm.sh/three@0.160.0';
+
+  const container = document.getElementById('hero3d');
+  const canvas = document.getElementById('hero-canvas');
+
+  // ====== Scene ======
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0xf4e4d9, 10, 28);
+
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.set(0, 1.5, 11);
+  const lookTarget = new THREE.Vector3(0, -0.5, -3);
+  camera.lookAt(lookTarget);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  // ====== Lighting (warm overcast) ======
+  scene.add(new THREE.AmbientLight(0xfff5e6, 0.55));
+  scene.add(new THREE.HemisphereLight(0xffe8d6, 0xe0cfb8, 0.6));
+  const keyLight = new THREE.DirectionalLight(0xfff0dc, 0.9);
+  keyLight.position.set(4, 8, 5);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.left = -8;
+  keyLight.shadow.camera.right = 8;
+  keyLight.shadow.camera.top = 6;
+  keyLight.shadow.camera.bottom = -6;
+  keyLight.shadow.radius = 10;
+  keyLight.shadow.bias = -0.0005;
+  scene.add(keyLight);
+
+  // ====== Ground (sand) ======
+  const groundGeo = new THREE.PlaneGeometry(40, 22);
+  const groundMat = new THREE.MeshStandardMaterial({
+    color: 0xe8dcc8, roughness: 0.96, metalness: 0,
+  });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -3;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // ====== Helpers ======
+  function fract(x) { return x - Math.floor(x); }
+  function hashNoise(x, y, z) {
+    return fract(Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453);
+  }
+  // Deform icosphere vertices with noise for organic blobs
+  function organicize(geometry, amount = 0.2, freq = 2) {
+    const pos = geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const n = (hashNoise(x * freq, y * freq, z * freq) - 0.5);
+      pos.setXYZ(i, x + x * n * amount, y + y * n * amount, z + z * n * amount);
+    }
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+
+  // ====== Sakura tree factory ======
+  const blossomColors = [0xfce4ec, 0xf8bbd0, 0xf4a9c0, 0xffc8d4, 0xffd6e0, 0xfbb6ce];
+  function makeSakuraTree({ scale = 1, blossomCount = 5 } = {}) {
+    const group = new THREE.Group();
+
+    // Trunk — slightly curved
+    const trunkCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0.15 + (Math.random() - 0.5) * 0.25, 1.0, (Math.random() - 0.5) * 0.2),
+      new THREE.Vector3(-0.1 + (Math.random() - 0.5) * 0.3, 2.0, (Math.random() - 0.5) * 0.2),
+      new THREE.Vector3((Math.random() - 0.5) * 0.4, 2.9, (Math.random() - 0.5) * 0.3),
+    ]);
+    const trunkGeo = new THREE.TubeGeometry(trunkCurve, 28, 0.1, 10, false);
+    organicize(trunkGeo, 0.06, 4);
+    const trunkMat = new THREE.MeshStandardMaterial({
+      color: 0x4a362a, roughness: 0.95, metalness: 0,
+    });
+    const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+    trunk.castShadow = true;
+    trunk.receiveShadow = true;
+    group.add(trunk);
+
+    // Branches
+    for (let b = 0; b < 3; b++) {
+      const startY = 1.3 + Math.random() * 0.9;
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      const branchCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, startY, 0),
+        new THREE.Vector3(0.35 * dir, startY + 0.3, 0.1),
+        new THREE.Vector3(0.8 * dir + (Math.random() - 0.5) * 0.3, startY + 0.6 + Math.random() * 0.3, 0.25 * dir),
+      ]);
+      const branchGeo = new THREE.TubeGeometry(branchCurve, 14, 0.045, 6, false);
+      organicize(branchGeo, 0.08, 5);
+      const branch = new THREE.Mesh(branchGeo, trunkMat);
+      branch.castShadow = true;
+      group.add(branch);
+    }
+
+    // Blossom clusters (organic blobs)
+    for (let i = 0; i < blossomCount; i++) {
+      const r = 0.55 + Math.random() * 0.35;
+      const geo = new THREE.IcosahedronGeometry(r, 2);
+      organicize(geo, 0.24, 3);
+      const mat = new THREE.MeshStandardMaterial({
+        color: blossomColors[Math.floor(Math.random() * blossomColors.length)],
+        roughness: 0.9,
+        metalness: 0,
+      });
+      const blossom = new THREE.Mesh(geo, mat);
+      blossom.castShadow = true;
+      blossom.receiveShadow = true;
+
+      const angle = (i / blossomCount) * Math.PI * 2 + Math.random() * 0.6;
+      const radius = 0.5 + Math.random() * 0.6;
+      blossom.position.set(
+        Math.cos(angle) * radius,
+        2.3 + Math.random() * 0.9,
+        Math.sin(angle) * radius * 0.6,
+      );
+      blossom.scale.set(1, 0.85 + Math.random() * 0.2, 1);
+      group.add(blossom);
+    }
+
+    group.scale.setScalar(scale);
+    return group;
+  }
+
+  // Place trees (symmetric zen framing — center focal + 2 flanking)
+  const trees = [];
+  const treeConfigs = [
+    { pos: [-3.0, -3,  0.4], scale: 1.05 },  // left flank (close)
+    { pos: [ 3.0, -3,  0.2], scale: 0.95 },  // right flank (close, slightly smaller for zen asymmetry)
+    { pos: [ 0.0, -3, -3.8], scale: 1.35 },  // center focal (far back, largest)
+  ];
+  treeConfigs.forEach((cfg, i) => {
+    const tree = makeSakuraTree({ scale: cfg.scale, blossomCount: 5 + Math.floor(Math.random() * 2) });
+    tree.position.set(...cfg.pos);
+    tree.rotation.y = Math.random() * Math.PI * 2;
+    scene.add(tree);
+    trees.push({ obj: tree, phase: i * 1.7, baseRotZ: 0 });
+  });
+
+  // ====== Zen stones ======
+  const stoneColors = [0x9e9689, 0xafa89b, 0x87807a, 0xa39a8b, 0xb5ad9f];
+  function makeStone() {
+    const r = 0.25 + Math.random() * 0.3;
+    const geo = new THREE.IcosahedronGeometry(r, 2);
+    organicize(geo, 0.14, 2);
+    const mat = new THREE.MeshStandardMaterial({
+      color: stoneColors[Math.floor(Math.random() * stoneColors.length)],
+      roughness: 0.9, metalness: 0,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.scale.y = 0.35 + Math.random() * 0.15;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+  const stoneConfigs = [
+    { pos: [-1.2, -2.9, 1.4], rot:  0.3 },
+    { pos: [ 1.6, -2.9, 0.9], rot: -0.5 },
+    { pos: [ 0.1, -2.9, 2.1], rot:  0.8 },
+    { pos: [-2.8, -2.9, 0.5], rot: -0.2 },
+    { pos: [ 2.3, -2.9, 2.4], rot:  1.1 },
+  ];
+  stoneConfigs.forEach((cfg) => {
+    const stone = makeStone();
+    stone.position.set(...cfg.pos);
+    stone.rotation.y = cfg.rot;
+    scene.add(stone);
+  });
+
+  // ====== Petal texture (canvas) ======
+  function createPetalTexture() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const ctx = c.getContext('2d');
+    ctx.translate(64, 64);
+    const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, 56);
+    grad.addColorStop(0.0, 'rgba(255, 240, 246, 1)');
+    grad.addColorStop(0.55, 'rgba(248, 190, 210, 0.95)');
+    grad.addColorStop(1.0, 'rgba(240, 170, 195, 0.0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 54, 30, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  const petalTex = createPetalTexture();
+  const petalGeo = new THREE.PlaneGeometry(0.25, 0.14);
+  const petalMat = new THREE.MeshBasicMaterial({
+    map: petalTex,
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    fog: true,
+  });
+
+  const PETAL_COUNT = 140;
+  const petals = new THREE.InstancedMesh(petalGeo, petalMat, PETAL_COUNT);
+  petals.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  petals.frustumCulled = false;
+  scene.add(petals);
+
+  let halfW = 0, halfH = 0;
+  function computeBounds() {
+    const vFov = THREE.MathUtils.degToRad(camera.fov);
+    const dist = Math.abs(camera.position.z);
+    halfH = Math.tan(vFov / 2) * dist;
+    halfW = halfH * camera.aspect;
+  }
+
+  const petalStates = [];
+  for (let i = 0; i < PETAL_COUNT; i++) {
+    petalStates.push({
+      x: (Math.random() - 0.5) * 18,
+      y: Math.random() * 12 - 3,
+      z: (Math.random() - 0.5) * 5 - 0.5,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: -(0.25 + Math.random() * 0.3),
+      vz: (Math.random() - 0.5) * 0.1,
+      rotX: Math.random() * Math.PI * 2,
+      rotY: Math.random() * Math.PI * 2,
+      rotZ: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 1.4,
+      phase: Math.random() * Math.PI * 2,
+      scale: 0.7 + Math.random() * 0.6,
+    });
+  }
+
+  // ====== Mouse breeze ======
+  const mouse = { x: 0, y: 0, active: false };
+  container.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    mouse.active = true;
+  });
+  container.addEventListener('pointerleave', () => { mouse.active = false; });
+
+  // ====== Resize ======
+  function resize() {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+    computeBounds();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // ====== Scroll-driven camera (zoom into center tree) ======
+  let scrollProgressTarget = 0;
+  let scrollProgress = 0;
+  function updateScrollTarget() {
+    const maxScroll = window.innerHeight * 1.4;
+    scrollProgressTarget = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+  }
+  window.addEventListener('scroll', updateScrollTarget, { passive: true });
+  updateScrollTarget();
+
+  // ====== Animation ======
+  const clock = new THREE.Clock();
+  const dummy = new THREE.Object3D();
+  let running = true;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { running = e.isIntersecting; }), { threshold: 0.01 });
+  io.observe(container);
+
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!running) return;
+    const dt = Math.min(clock.getDelta(), 1 / 30);
+    const t = clock.elapsedTime;
+
+    // Smooth-follow scroll progress
+    scrollProgress += (scrollProgressTarget - scrollProgress) * 0.08;
+
+    // Dolly camera forward as we scroll (zoom into center tree)
+    camera.position.z = THREE.MathUtils.lerp(11, 4.2, scrollProgress);
+    camera.position.y = THREE.MathUtils.lerp(1.5, 0.9, scrollProgress);
+    camera.lookAt(lookTarget);
+
+    // Breeze driven by mouse
+    const breezeX = mouse.active ? mouse.x * 1.5 : 0;
+
+    // Tree sway
+    trees.forEach(({ obj, phase }) => {
+      const sway = Math.sin(t * 0.65 + phase) * 0.035 + breezeX * 0.06;
+      obj.rotation.z = sway;
+      obj.rotation.x = Math.cos(t * 0.4 + phase) * 0.015;
+    });
+
+    // Petal drift
+    const windX = Math.sin(t * 0.3) * 0.2 + breezeX * 0.55;
+    const windZ = Math.cos(t * 0.22) * 0.08;
+    for (let i = 0; i < PETAL_COUNT; i++) {
+      const p = petalStates[i];
+      const swirl = Math.sin(t * 0.55 + p.phase) * 0.35;
+      p.x += (p.vx + windX + swirl * 0.25) * dt;
+      p.y += p.vy * dt;
+      p.z += (p.vz + windZ) * dt;
+      p.rotX += p.rotSpeed * dt;
+      p.rotY += p.rotSpeed * 0.7 * dt;
+      p.rotZ += p.rotSpeed * 0.4 * dt;
+
+      if (p.y < -3.3 || p.x > halfW * 2.2 || p.x < -halfW * 2.2) {
+        p.x = (Math.random() - 0.5) * halfW * 2.4;
+        p.y = halfH + 2 + Math.random() * 4;
+        p.z = (Math.random() - 0.5) * 4.5 - 0.5;
+        p.vy = -(0.25 + Math.random() * 0.3);
+      }
+
+      dummy.position.set(p.x, p.y, p.z);
+      dummy.rotation.set(p.rotX, p.rotY, p.rotZ);
+      dummy.scale.setScalar(p.scale);
+      dummy.updateMatrix();
+      petals.setMatrixAt(i, dummy.matrix);
+    }
+    petals.instanceMatrix.needsUpdate = true;
+
+    renderer.render(scene, camera);
+  }
+  tick();
+</script>
+
+</body>
+</html>
